@@ -1,7 +1,7 @@
 namespace ClassLibrary;
 
 /// <summary>
-/// Отрезок целых чисел: проверка вхождения и длина отрезка.
+/// Отрезок целых чисел: проверка вхождения, длина и ограничение значения.
 /// </summary>
 public class NumberRange
 {
@@ -28,5 +28,15 @@ public class NumberRange
     public int Width()
     {
         return To - From + 1;
+    }
+
+    /// <summary>Возвращает значение, не выходящее за границы отрезка.</summary>
+    public int Clamp(int value)
+    {
+        if (value < From)
+            return From;
+        if (value > To)
+            return To;
+        return value;
     }
 }
