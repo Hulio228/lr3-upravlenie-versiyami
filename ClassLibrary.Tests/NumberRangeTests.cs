@@ -19,4 +19,14 @@ public class NumberRangeTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => new NumberRange(5, 1));
     }
+
+    [Fact]
+    public void Clamp_LimitsValueToBounds()
+    {
+        var range = new NumberRange(1, 3);
+
+        Assert.Equal(1, range.Clamp(0));
+        Assert.Equal(2, range.Clamp(2));
+        Assert.Equal(3, range.Clamp(9));
+    }
 }
