@@ -1,7 +1,7 @@
 namespace ClassLibrary;
 
 /// <summary>
-/// Операции над строкой.
+/// Операции над строкой: число слов и их обратный порядок.
 /// </summary>
 public class TextTools
 {
@@ -14,5 +14,16 @@ public class TextTools
             return 0;
 
         return text.Split(Separators, StringSplitOptions.RemoveEmptyEntries).Length;
+    }
+
+    /// <summary>Слова в обратном порядке, разделённые одним пробелом.</summary>
+    public string ReverseWords(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return "";
+
+        string[] words = text.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
+        Array.Reverse(words);
+        return string.Join(" ", words);
     }
 }
