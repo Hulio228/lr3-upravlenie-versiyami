@@ -19,4 +19,11 @@ public class NumberRangeTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => new NumberRange(5, 1));
     }
+
+    [Fact]
+    public void Width_CountsInclusiveBounds()
+    {
+        Assert.Equal(1, new NumberRange(4, 4).Width());
+        Assert.Equal(3, new NumberRange(1, 3).Width());
+    }
 }

@@ -1,7 +1,7 @@
 namespace ClassLibrary;
 
 /// <summary>
-/// Отрезок целых чисел от From до To включительно.
+/// Отрезок целых чисел: проверка вхождения и длина отрезка.
 /// </summary>
 public class NumberRange
 {
@@ -22,5 +22,11 @@ public class NumberRange
     public bool Contains(int value)
     {
         return value >= From && value <= To;
+    }
+
+    /// <summary>Сколько целых чисел входит в отрезок, включая границы.</summary>
+    public int Width()
+    {
+        return To - From + 1;
     }
 }

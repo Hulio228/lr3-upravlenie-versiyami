@@ -11,4 +11,12 @@ public class TextToolsTests
         Assert.Equal(0, tools.CountWords("   "));
         Assert.Equal(3, tools.CountWords("один  два\nтри"));
     }
+
+    [Fact]
+    public void ReverseWords_ReversesOrder()
+    {
+        Assert.Equal("", tools.ReverseWords(null));
+        Assert.Equal("", tools.ReverseWords("  "));
+        Assert.Equal("три два один", tools.ReverseWords("один  два\nтри"));
+    }
 }
